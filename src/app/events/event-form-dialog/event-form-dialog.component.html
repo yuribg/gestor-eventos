@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar Evento' : 'Criar Novo Evento' }}</h2>
+
+<mat-dialog-content [formGroup]="eventForm">
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Descrição</mat-label>
+    <textarea matInput formControlName="description" required></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Data do Evento</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="event_date" required>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="eventForm.invalid" (click)="save()">
+    {{ isEditMode ? 'Salvar Alterações' : 'Criar Evento' }}
+  </button>
+</mat-dialog-actions>
